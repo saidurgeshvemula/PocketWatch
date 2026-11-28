@@ -139,3 +139,20 @@ logging:
   level:
     com.ET: INFO
     org.springframework: WARN
+
+    management:
+      endpoints:
+        web:
+          exposure:
+            include: health, info
+      endpoint:
+        health:
+          group:
+            ping:
+              include: ping
+
+    spring:
+      datasource:
+        hikari:
+          max-lifetime: 240000
+          keepalive-time: 120000
