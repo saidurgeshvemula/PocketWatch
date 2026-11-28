@@ -63,7 +63,7 @@ public class UserService {
         issueToken(
                 user,
                 VerificationToken.Type.EMAIL_VERIFY,
-                1440,
+                60,
                 token -> emailService.sendVerificationEmail(
                         finalUser.getEmail(),
                         token
@@ -112,7 +112,7 @@ public class UserService {
 
         userRepository.findByEmail(email)
                 .filter(user -> !user.isEmailVerified())
-                .ifPresent(user -> issueToken(user, VerificationToken.Type.EMAIL_VERIFY, 1440,
+                .ifPresent(user -> issueToken(user, VerificationToken.Type.EMAIL_VERIFY, 60,
                         token -> emailService.sendVerificationEmail(user.getEmail(), token)));
     }
 
