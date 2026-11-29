@@ -1,0 +1,59 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+    open-in-view: false
+
+  flyway:
+    enabled: false
+
+  cache:
+    type: simple
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs
+
+logging:
+  level:
+    com.ET: DEBUG
+
+app:
+  rate-limit:
+    enabled: false
+  jwt:
+    secret: "test-secret-key-that-is-long-enough-for-256-bit-hs256-algorithm-testing"
+    access-token-expiry-ms: 900000
+    refresh-token-expiry-ms: 604800000
+  openai:
+    api-key: "test-api-key-for-testing"
+    model: "test-model"
+    url: "https://api.test.com"
+  frontend-url: "http://localhost:5173"
+  cors:
+    allowed-origins: "http://localhost:5173"
+
+brevo:
+  api-key: "test-brevo-api-key"
+  from-address: "test@example.com"
+  from-name: "PocketWatch"
+
+sendgrid:
+  api-key: "test-sendgrid-api-key-for-testing"
+  from-address: "test@example.com"
+  from-name: "PocketWatch"
